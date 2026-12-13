@@ -1,5 +1,5 @@
 # ====== Build Stage ======
-FROM maven:3.9.16-eclipse-temurin-25 AS build
+FROM maven:3.10.2-eclipse-temurin-27 AS build
 
 # Set the working directory
 WORKDIR /app
@@ -12,7 +12,7 @@ COPY src ./src
 RUN ./mvnw -B -DskipTests package || mvn -B -DskipTests package
 
 # ====== Runtime Stage ======
-FROM eclipse-temurin:25-jre
+FROM eclipse-temurin:27-jre
 
 WORKDIR /app
 
